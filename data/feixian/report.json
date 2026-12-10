@@ -1,0 +1,164 @@
+{
+  "stage": "terrain",
+  "generatedAt": "2026-12-09T09:47:18.912Z",
+  "osm": {
+    "file": "PBF/shandong-260625.osm.pbf",
+    "snapshot": "2026-06-25T20:21:15Z",
+    "relation": 2813696
+  },
+  "county": {
+    "name": "费县",
+    "areaKm2": 1661.5,
+    "bbox": [
+      117.60738190000001,
+      35.020919000000006,
+      118.23755500000001,
+      35.55044
+    ]
+  },
+  "scan": {
+    "nodes": 8352599,
+    "keptNodes": 361570,
+    "ways": 1137469,
+    "relations": 30080
+  },
+  "tiles": 500,
+  "counts": {
+    "buildings": 158241,
+    "roads": 1981,
+    "lanes": 2463,
+    "water": 708
+  },
+  "roadKinds": {
+    "motorway": 305,
+    "tertiary": 812,
+    "residential": 2027,
+    "trunk": 137,
+    "secondary": 283,
+    "primary": 333,
+    "primary_link": 38,
+    "motorway_link": 59,
+    "unclassified": 424,
+    "secondary_link": 11,
+    "tertiary_link": 3,
+    "living_street": 12
+  },
+  "waterKinds": {
+    "river": 472,
+    "stream": 19,
+    "canal": 2
+  },
+  "heightSource": {
+    "OSM height": 2,
+    "CNBH": 72745,
+    "typology estimate": 64014,
+    "CMAB": 21480
+  },
+  "dropped": {
+    "incomplete relation": 5,
+    "building outside county": 33,
+    "open building": 12,
+    "tiny polygon": 1,
+    "footprint overlap": 7046,
+    "footprint outside county": 2
+  },
+  "places": {
+    "total": 575,
+    "towns": [
+      "费县",
+      "大田庄乡",
+      "东蒙镇",
+      "胡阳镇",
+      "梁邱镇",
+      "马庄镇",
+      "上冶镇",
+      "石井镇",
+      "探沂镇",
+      "新庄镇",
+      "薛庄镇",
+      "朱田镇"
+    ],
+    "geonames": {
+      "file": "cache/feixian-geonames.ndjson",
+      "added": 389
+    }
+  },
+  "footprints": {
+    "cmab": 21480,
+    "gba": 136545
+  },
+  "gaps": [
+    "城区轮廓来自 CMAB，县内其余轮廓来自 GlobalBuildingAtlas。重叠时保留 OSM，其次 CMAB。CMAB 自带楼高，其余用 CNBH 采样。",
+    "居民点在 OSM 之外用 GeoNames 中国地名补齐，800 米内同名或去村/庄/屯后同名的不重复放入。"
+  ],
+  "samples": {
+    "feicheng": {
+      "id": "n2135624296",
+      "name": "费城街道",
+      "kind": "suburb",
+      "rank": 2,
+      "x": -1515.5,
+      "z": 154
+    },
+    "town": {
+      "id": "n2166624560",
+      "name": "大田庄乡",
+      "kind": "town",
+      "rank": 3,
+      "x": -1977.1,
+      "z": -18524.8
+    }
+  },
+  "terrain": {
+    "vertical": "EGM2008",
+    "tiles": 536,
+    "maskKm2": 1661.5,
+    "elevation": [
+      79,
+      993
+    ],
+    "filled": 1681,
+    "holes": 54,
+    "seamMeters": 0,
+    "seamEdges": 1001,
+    "error": {
+      "quantization": {
+        "count": 337,
+        "max": 0.5,
+        "mean": 0.24
+      },
+      "resample": {
+        "count": 339,
+        "max": 7.18,
+        "mean": 1.01
+      }
+    },
+    "highest": {
+      "x": 5580,
+      "z": -22860,
+      "elevation": 993,
+      "tile": "2_-12"
+    },
+    "feichengElevation": 109,
+    "overview": {
+      "step": 240,
+      "cols": 249,
+      "rows": 257,
+      "bytes": 35326
+    },
+    "windows": {
+      "E117": [
+        2112,
+        1544,
+        3600,
+        3599
+      ],
+      "E118": [
+        0,
+        1544,
+        930,
+        3599
+      ]
+    }
+  }
+}

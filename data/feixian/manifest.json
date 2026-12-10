@@ -1,0 +1,78 @@
+{
+  "county": "费县",
+  "tools": {
+    "node": "v22.14.0",
+    "geotiff": "3.0.5",
+    "osm-pbf-parser": "2.3.0",
+    "polygon-clipping": "0.15.7"
+  },
+  "projection": {
+    "origin": [
+      117.98,
+      35.27
+    ],
+    "scale": [
+      90800,
+      111320
+    ],
+    "tileSize": 1920
+  },
+  "files": [
+    {
+      "role": "osm",
+      "file": "PBF/shandong-260625.osm.pbf",
+      "url": "https://download.geofabrik.de/asia/china/shandong-updates",
+      "note": "Geofabrik Shandong extract, snapshot 2026-06-25T20:21:15Z",
+      "bytes": 70301180,
+      "sha256": "1922ba4b8a80fbe2ef13ab50e2066ba20849143b46a6a637a8162c2a954def24"
+    },
+    {
+      "role": "dem",
+      "id": "N35E117",
+      "file": "cache/copernicus-glo30-N35-E117.tif",
+      "url": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N35_00_E117_00_DEM/Copernicus_DSM_COG_10_N35_00_E117_00_DEM.tif",
+      "vertical": "EGM2008",
+      "bytes": 45144586,
+      "sha256": "8c2fca5752e3fef102127c1c42d55b2e2122a372b3dd004493d8769ef714fa9c"
+    },
+    {
+      "role": "dem",
+      "id": "N35E118",
+      "file": "cache/copernicus-glo30-N35-E118.tif",
+      "url": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N35_00_E118_00_DEM/Copernicus_DSM_COG_10_N35_00_E118_00_DEM.tif",
+      "vertical": "EGM2008",
+      "bytes": 45418807,
+      "sha256": "6bdfe3b43e4914cded1c5fe365e691ee93e13e46431987e6971da974d1e16b19"
+    },
+    {
+      "role": "cnbh",
+      "id": "X117Y35",
+      "file": "cache/CNBH10m_X117Y35.tif",
+      "url": "https://zenodo.org/records/7923866/files/CNBH10m_X117Y35.tif?download=1",
+      "md5": "86f33fe882dddbf46ef6287fb4340cb7",
+      "license": "CC BY 4.0",
+      "doi": "10.5281/zenodo.7923866",
+      "bytes": 191105527,
+      "sha256": "7ffaaf44172a66c6b0fd32a63c0394c2c2d4e3b69b358917398de44b12e395a8"
+    },
+    {
+      "role": "cnbh",
+      "id": "X119Y35",
+      "file": "cache/CNBH10m_X119Y35.tif",
+      "url": "https://zenodo.org/records/7923866/files/CNBH10m_X119Y35.tif?download=1",
+      "md5": "87c3d2b4e23f14edb91ae2e9a725934c",
+      "license": "CC BY 4.0",
+      "doi": "10.5281/zenodo.7923866",
+      "bytes": 164560205,
+      "sha256": "ded648ab3bd2fbd252f8f93419811134acb6f5f8fc309733241e848633034db1"
+    },
+    {
+      "role": "geonames",
+      "file": "cache/geonames-CN.zip",
+      "url": "https://download.geonames.org/export/dump/CN.zip",
+      "license": "CC BY 4.0",
+      "bytes": 32233815,
+      "sha256": "9f37b58967730ff32c37ab29c7420b890e9b4eb532f2eaf4c455463b4c6691dc"
+    }
+  ]
+}

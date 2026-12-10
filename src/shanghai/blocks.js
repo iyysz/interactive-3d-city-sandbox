@@ -170,7 +170,8 @@ function tileGeometry(rows,rich){
         const a=ring[i],e=ring[(i+1)%ring.length],dx=e.x-a.x,dz=e.y-a.y,len=Math.hypot(dx,dz);
         if(len<.01)continue;const nx=orientation*dz/len,nz=-orientation*dx/len,j=pos.length/3;
         style[3]=len;
-        vert(a.x,base,a.y,nx,0,nz,facade,0,0,0,style);vert(e.x,base,e.y,nx,0,nz,facade,len,0,0,style);
+        const ay=row.groundAt?row.groundAt(a.x,a.y):base,ey=row.groundAt?row.groundAt(e.x,e.y):base;
+        vert(a.x,ay,a.y,nx,0,nz,facade,0,0,0,style);vert(e.x,ey,e.y,nx,0,nz,facade,len,0,0,style);
         vert(e.x,wallTop,e.y,nx,0,nz,facade,len,h-rise,0,style);vert(a.x,wallTop,a.y,nx,0,nz,facade,0,h-rise,0,style);
         indices.push(j,j+1,j+2,j,j+2,j+3);
       }
@@ -221,7 +222,7 @@ function tileGeometry(rows,rich){
   geometry.setAttribute('roofEdge',new T.Uint16BufferAttribute(edges,3));
   geometry.setAttribute('finish',new T.Uint8BufferAttribute(finish,3,true));geometry.setIndex(indices);geometry.computeBoundingSphere();return geometry;
 }
-export function buildCityBlocks(records,heightAt,landmarks,uniforms,observeRoof){
+export function buildCityBlocks(records,heightAt,landmarks,uniforms,observeRoof,groundAt){
   const group=new T.Group(),tiles=new Map(),lookup=new Map(),occluders=[],excluded=new Set(landmarks.flatMap(m=>m.excludeOsmIds||[]).map(String)),ids=new Set(landmarks.map(m=>m.id));
   for(const b of records){
     if(ids.has(b.landmark)||excluded.has(String(b.id))||!b.rings?.[0]?.length)continue;
@@ -233,7 +234,11 @@ export function buildCityBlocks(records,heightAt,landmarks,uniforms,observeRoof)
       const observed=observeRoof(b,x,z,[bounds.x0,bounds.z0,bounds.x1,bounds.z1],paint);
       cap=[observed.r,observed.g,observed.b].map(v=>Math.round(v*255));
     }
-    const row={...bounds,b,base:ground+(+b.base||0),top:ground+h,h,f,seed,facade,cap};if(row.top<=row.base)continue;
+    const lift=+b.base||0;
+    let foundation=ground;
+    if(groundAt&&typeof b.rings[0][0]==='number')for(let i=0;i+1<b.rings[0].length;i+=2)foundation=Math.max(foundation,groundAt(b.rings[0][i],b.rings[0][i+1]));
+    const top=groundAt?foundation+lift+h:ground+h;
+    const row={...bounds,b,base:ground+lift,top,h,f,seed,facade,cap,groundAt:groundAt?(px,pz)=>Math.min(groundAt(px,pz),top-.4):null};if(row.top<=row.base)continue;
     occluders.push(row);
     const size=800,key=Math.floor(x/size)+':'+Math.floor(z/size);let tile=tiles.get(key);
     if(!tile){tile={key,x:(Math.floor(x/size)+.5)*size,z:(Math.floor(z/size)+.5)*size,rows:[],mesh:null};tiles.set(key,tile);}

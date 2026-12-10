@@ -218,11 +218,12 @@ export function createLandmarkLighting(){
     setTime(t){seconds.value=((t%48)+48)%48;}};
 }
 
-export function createNightShow(T,layers,heightAt){
+export function createNightShow(T,layers,heightAt,countyLines){
   const lighting=createLandmarkLighting(),clock={value:0},screenHeight={value:900};
-  const street=new T.Group();street.name='南山街巷夜间照明';street.visible=false;layers.roads.add(street);
+  const street=new T.Group();street.name=countyLines?'费县道路夜间照明':'南山街巷夜间照明';street.visible=false;layers.roads.add(street);
   let built=false;
-  return {lighting,clock,setTime(t){clock.value=((t%48)+48)%48;lighting.setTime(clock.value);},
+  if(countyLines){buildCountyRoutes(T,street,heightAt,clock,screenHeight,countyLines);built=true;}
+  return {lighting,clock,street,setTime(t){clock.value=((t%48)+48)%48;lighting.setTime(clock.value);},
     setNight(on){lighting.setNight(on);if(on&&!built){buildRoutes(T,street,heightAt,clock,screenHeight);built=true;}street.visible=on;},
     resize(){screenHeight.value=typeof window==='undefined'?900:window.innerHeight*Math.min(2,window.devicePixelRatio||1);}};
 }
@@ -269,6 +270,53 @@ function buildRoutes(T,street,heightAt,clock,screenHeight){
       lastX=x;lastZ=z;
     }
   }
+  finishStreet(T,street,lamps,types,ribbon,attrs,tris,poles,clock,screenHeight);
+}
+
+const lampRank={motorway:0,trunk:0,motorway_link:1,trunk_link:1,primary:1,primary_link:2,secondary:2,secondary_link:3,tertiary:3,tertiary_link:4,unclassified:4,residential:4,living_street:5};
+function buildCountyRoutes(T,street,heightAt,clock,screenHeight,lines){
+  const lamps=[],types=[],ribbon=[],attrs=[],tris=[],poles=[];
+  const spacings=[44,37,41,44,49,24],widths=[6.4,5.9,4.7,3.6,2.6,1.25],heights=[8,7.4,6.9,6,4.7,2.5];
+  for(const line of lines){
+    if(lamps.length/3>=6000)break;
+    const pts=line.points;
+    if(!pts||pts.length<2)continue;
+    const k=lampRank[line.kind]??4;
+    const seed=(Math.imul(Math.round(pts[0][0]),1597334677)^Math.imul(Math.round(pts[0][1]),3812015801))>>>0;
+    let run=0,next=(seed%97)/97*spacings[k];
+    for(let i=1;i<pts.length;i++){
+      const lastX=pts[i-1][0],lastZ=pts[i-1][1],x=pts[i][0],z=pts[i][1];
+      const len=Math.hypot(x-lastX,z-lastZ);
+      if(len<=.45)continue;
+      const dx=(x-lastX)/len,dz=(z-lastZ)/len,w=widths[k];
+      for(;next<run+len&&lamps.length/3<6000;next+=spacings[k]){
+        const u=next-run,sign=k<2?1:(Math.floor(next/spacings[k])%2?1:-1);
+        const lx=lastX+dx*u-dz*w*sign,lz=lastZ+dz*u+dx*w*sign;
+        const ground=heightAt(lx,lz),head=ground+heights[k];
+        const arm=k===5?.27:Math.min(1.15,w*.22);
+        const footX=lx-dz*arm*sign,footZ=lz+dx*arm*sign;
+        lamps.push(lx,head,lz);types.push(k,(seed%29)/29);
+        poles.push(footX,ground,footZ,footX,head+.08,footZ,footX,head+.08,footZ,lx,head,lz);
+      }
+      if(k<4){
+        const start=attrs.length/4;
+        const y0=heightAt(lastX,lastZ)+.48,y1=heightAt(x,z)+.48;
+        for(const [mx,my,mz,length] of [[lastX,y0,lastZ,run],[x,y1,z,run+len]]){
+          for(const side of [-1,1]){
+            ribbon.push(mx-dz*w*side,my,mz+dx*w*side);
+            attrs.push(length+seed%440,side,k,length/spacings[k]-(seed%97)/97);
+          }
+        }
+        tris.push(start,start+1,start+2,start+1,start+3,start+2);
+      }
+      run+=len;
+    }
+  }
+  finishStreet(T,street,lamps,types,ribbon,attrs,tris,poles,clock,screenHeight);
+  street.userData.coverage={ways:lines.length,km:0,luminaires:lamps.length/3};
+}
+
+function finishStreet(T,street,lamps,types,ribbon,attrs,tris,poles,clock,screenHeight){
   const uprights=new T.BufferGeometry();uprights.setAttribute('position',new T.Float32BufferAttribute(poles,3));
   const fixtures=new T.LineSegments(uprights,new T.ShaderMaterial({
     transparent:true,depthWrite:false,toneMapped:false,

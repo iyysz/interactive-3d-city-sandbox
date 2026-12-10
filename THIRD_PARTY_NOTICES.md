@@ -7,11 +7,13 @@ Kyrie 的 AI 实验室以 AGPL-3.0-only 发布本项目的原创软件。下表�
 | 数据 | 在沙盘中的使用与改动 | 作者、出处与条件 |
 | --- | --- | --- |
 | OpenStreetMap | 裁剪并重投影建筑、道路、水系、地块和地名，简化矢量面、合并楼高。含 OSM 的改编数据库按 ODbL 1.0 提供。源码中的城市几何、压缩图层和 JSON 可读取、提取或重建。 | © OpenStreetMap contributors · [来源与署名](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) · [Geofabrik 中国提取](https://download.geofabrik.de/asia/china.html) |
+| GeoNames | 从中国全量地名裁出费县县界内的居民点，补上 OSM 没有的村名。800 米内同名的不重复放入。 | © GeoNames · [GeoNames](https://www.geonames.org/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Sentinel-2 L2A | 多时相真彩色地表经去云、拼接、裁剪、重投影和调色，用于近景与远景贴图。深圳使用 2026 年数据，上海和杭州使用 2025–2026 年数据。 | Contains modified Copernicus Sentinel data 2025–2026. [Sentinel 数据使用条件](https://ewds.climate.copernicus.eu/licences/ec-sentinel) |
-| Copernicus DEM GLO-30 | 裁剪、重采样和三角化生成城市起伏、远景山体。 | [GLO-30 数据说明](https://doi.org/10.5270/ESA-c5d3d65) · [Copernicus 授权原文](licenses/Copernicus-DEM.pdf) · 详见下方致谢 |
+| Copernicus DEM GLO-30 | 裁剪、重采样和三角化生成城市起伏、远景山体。费县全县另重采样为 30 米共边瓦片和 240 米概览，垂直基准保持 EGM2008。 | [GLO-30 数据说明](https://doi.org/10.5270/ESA-c5d3d65) · [Copernicus 授权原文](licenses/Copernicus-DEM.pdf) · 详见下方致谢 |
 | ESA WorldCover 2021 v200 | 裁剪并汇总原有地类，指导水陆、树种、草地和地表分区。 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Zanaga et al., 2022. [数据 DOI](https://doi.org/10.5281/zenodo.7254221) · [CC BY 4.0 及署名说明](https://esa-worldcover.org/en/data-access) |
 | CNBH-10 m | 从 2020 年建筑高度栅格提取杭州、上海建筑高度估算，并与部分已有标注交叉核对。 | Wanben Wu. [CNBH-10 m](https://doi.org/10.5281/zenodo.7923866) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| CMAB v2 | 裁剪、配准逐栋屋顶与属性，在杭州、上海补充建筑轮廓和高度估算。 | Yecheng Zhang, Huimin Zhao, Ying Long. [数据 DOI](https://doi.org/10.6084/m9.figshare.27992417.v2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| CMAB v2 | 裁剪、配准逐栋屋顶与属性，在杭州、上海补充建筑轮廓和高度估算。费县演示页另裁入县界内的山东城区轮廓，重叠处让位于已有 OSM 轮廓。 | Yecheng Zhang, Huimin Zhao, Ying Long. [数据 DOI](https://doi.org/10.6084/m9.figshare.27992417.v2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| GlobalBuildingAtlas 多边形 | 从 5° 瓦片裁出费县县界内的逐栋屋顶，补上 CMAB 城区以外的房子。楼高缺测时改用 CNBH 采样。按 CC BY-NC 4.0 仅用于非商业演示。 | Xiao Xiang Zhu, Sining Chen, Fahong Zhang, Yilei Shi, Yuanyuan Wang. [论文](https://doi.org/10.5194/essd-17-6647-2025) · [数据](https://huggingface.co/datasets/zhu-xlab/GBA.LoD1) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | GHS-BUILT-H R2023A | 从 2018 年平均净建筑高度产品取样，用于杭州街区缺测区域的辅助估算。 | Martino Pesaresi, Panagiotis Politis, European Commission, Joint Research Centre. [数据与再利用条件](https://data.jrc.ec.europa.eu/dataset/85005901-3a49-48dd-9d19-6261354f56fe) |
 
 **Copernicus DEM 致谢**  

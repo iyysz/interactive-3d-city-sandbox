@@ -24,10 +24,17 @@ const corridors={
     [-550,21,-590,42,278,87,10,'gull'],[281,22,121,26,250,97,14,'flight'],
     [-7830,33,120,18,238,96,11,'flight'],[-8000,27,-1820,98,207,56,9,'gull'],
     [-8206,31,-9415,78,129,29,7,'gull'],[-14670,36,-3610,-32,246,84,9,'flight'],
+  ],
+  feixian:[
+    [420,48,-180,36,170,64,8,'flight'],
+    [-360,22,240,-18,150,52,7,'gull'],
+    [760,18,90,88,210,74,8,'gull'],
+    [-640,70,-420,12,160,58,6,'soar'],
   ]
 };
-export function estuaryRoutes(city,ceiling=()=>0){
+export function estuaryRoutes(city,ceiling=()=>0,origin=[0,0,0]){
   return corridors[city].flatMap(([x,y,z,heading,a,b,count,type],i)=>{
+    x+=origin[0];z+=origin[2];y+=origin[1];
     const angle=heading*Math.PI/180,dx=Math.cos(angle),dz=Math.sin(angle);
     const points=[],cumulative=[0],circle=[],steps=144;
     for(let j=0;j<=steps;j++){
@@ -68,13 +75,13 @@ export function estuaryRoutes(city,ceiling=()=>0){
     return [route,{...route,birds:trailing,direction:-1,start:132,speed:type==='gull'?-11.6:-13.9,phase:i+.7}];
   });
 }
-export function estuaryBirds(city,ceiling){
-  const group=new T.Group(),routes=estuaryRoutes(city,ceiling);
-  group.name=city==='shanghai'?'浦江与苏州河飞鸟':'钱塘与西湖飞鸟';
+export function estuaryBirds(city,ceiling,origin=[0,0,0]){
+  const group=new T.Group(),routes=estuaryRoutes(city,ceiling,origin);
+  group.name=city==='shanghai'?'浦江与苏州河飞鸟':city==='hangzhou'?'钱塘与西湖飞鸟':'费县上空飞鸟';
   const flock=renderFlocks(T,group,routes,{range:6400,distanceGain:1.5,gainDistance:900,bankLight:.9});
   return {group,count:routes.reduce((n,r)=>n+r.birds.length,0),update(t,camera,night,enabled){
     flock.update(t,camera,'river',night?'night':'day',enabled);
-  }};
+  },dispose(){flock.dispose();}};
 }
 export function planBirds(ctx,routes,time,scale,night){
   if(scale<.04)return;

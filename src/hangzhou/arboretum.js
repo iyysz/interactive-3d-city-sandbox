@@ -192,6 +192,7 @@ function leafyMaterial(uniforms){
   };
   return mat;
 }
+export function foliageMaterial(uniforms){return leafyMaterial(uniforms);}
 export function makeTrees(geo,heightAt,uniforms,landmarks=[]){
   const group=new T.Group();group.name='杭州群落 · 湿地、湖岸、山林与茶丛';
   const buffer=geo.plantings||new Uint8Array(),view=new DataView(buffer.buffer,buffer.byteOffset,buffer.byteLength);

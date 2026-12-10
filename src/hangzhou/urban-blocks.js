@@ -433,26 +433,8 @@ export function makeBuildings(records,heightAt,models,uniforms,observeRoof){
   return {mesh,occluders,stats,update,settle,dispose(){trim.dispose();panels.dispose();detailMat.dispose();coarseMat.dispose();}};
 
 }
-export function makeHorizonBuildings(geo,heightAt,uniforms){
-  const pos=[],tones=[],attachments=[];
-  function tri(a,b,c,t,structure){
-    for(const p of [a,b,c]){pos.push(...p);tones.push(t);attachments.push(...structure);}
-  }
-  for(const row of geo.contextBuildings||[]){
-    const rings=ringsOf(row);if(!rings.length)continue;
-    const r=rings[0],box=extent(r),base=heightAt((box[0]+box[2])*.5,(box[1]+box[3])*.5),h=base+(row.height||25);
-    const tint=(hash(row.id)%409)/409,flat=rings.flat();
-    for(const id of T.ShapeUtils.triangulateShape(r,rings.slice(1))){
-      const [a,b,c]=id.map(i=>[flat[i].x,h,flat[i].y]);tri(a,b,c,.58+tint*.28,[1,h,tint]);
-    }
-    for(const ring of rings)for(let j=0;j<ring.length;j++){
-      const a=ring[j],b=ring[(j+1)%ring.length],p=[a.x,base-1,a.y],q=[b.x,base-1,b.y],v=[a.x,h,a.y],w=[b.x,h,b.y];
-      const dx=b.x-a.x,dz=b.y-a.y,l=Math.hypot(dx,dz)||1,tone=.23+.27*tint+.13*(dx*.55+dz*.65)/l;
-      tri(p,q,w,tone,[0,h,tint]);tri(p,w,v,tone,[0,h,tint]);
-    }
-  }
-  const geometry=finishGeo({position:[pos,3],tone:[tones,1],fitting:[attachments,3]});
-  const material=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{...uniforms,showSeconds:uniforms.showSeconds||uniforms.seconds},
+export function horizonBuildingMaterial(uniforms){
+  return new T.ShaderMaterial({side:T.DoubleSide,uniforms:{...uniforms,showSeconds:uniforms.showSeconds||uniforms.seconds},
     vertexShader:`attribute float tone;attribute vec3 fitting;varying vec3 w,rig;varying float surface;varying vec4 cue;
       uniform float night,showSeconds;
       ${cityScoreGLSL}
@@ -481,5 +463,26 @@ export function makeHorizonBuildings(geo,heightAt,uniforms){
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
     }`});
+}
+export function makeHorizonBuildings(geo,heightAt,uniforms,material){
+  const pos=[],tones=[],attachments=[];
+  function tri(a,b,c,t,structure){
+    for(const p of [a,b,c]){pos.push(...p);tones.push(t);attachments.push(...structure);}
+  }
+  for(const row of geo.contextBuildings||[]){
+    const rings=ringsOf(row);if(!rings.length)continue;
+    const r=rings[0],box=extent(r),base=heightAt((box[0]+box[2])*.5,(box[1]+box[3])*.5),h=base+(row.height||25);
+    const tint=(hash(row.id)%409)/409,flat=rings.flat();
+    for(const id of T.ShapeUtils.triangulateShape(r,rings.slice(1))){
+      const [a,b,c]=id.map(i=>[flat[i].x,h,flat[i].y]);tri(a,b,c,.58+tint*.28,[1,h,tint]);
+    }
+    for(const ring of rings)for(let j=0;j<ring.length;j++){
+      const a=ring[j],b=ring[(j+1)%ring.length],p=[a.x,base-1,a.y],q=[b.x,base-1,b.y],v=[a.x,h,a.y],w=[b.x,h,b.y];
+      const dx=b.x-a.x,dz=b.y-a.y,l=Math.hypot(dx,dz)||1,tone=.23+.27*tint+.13*(dx*.55+dz*.65)/l;
+      tri(p,q,w,tone,[0,h,tint]);tri(p,w,v,tone,[0,h,tint]);
+    }
+  }
+  const geometry=finishGeo({position:[pos,3],tone:[tones,1],fitting:[attachments,3]});
+  if(!material)material=horizonBuildingMaterial(uniforms);
   const m=new T.Mesh(geometry,material);m.name='外围真实街区 · 远景体量';return m;
 }

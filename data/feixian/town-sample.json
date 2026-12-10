@@ -1,0 +1,122 @@
+{
+  "closeup": {
+    "name": "费城街道",
+    "center": [
+      -1515.5,
+      154
+    ],
+    "size": 12000
+  },
+  "seatElevation": 109,
+  "slope": {
+    "id": "gba-3dpbz",
+    "kind": "yes",
+    "height": 9.3,
+    "at": [
+      -702.2,
+      -2509.3
+    ],
+    "drop": 28,
+    "low": 124.1,
+    "high": 152.1
+  },
+  "bridge": {
+    "id": "w244679300",
+    "kind": "primary",
+    "dip": 7.3,
+    "ends": [
+      103.7,
+      104.2
+    ]
+  },
+  "benghe": [
+    {
+      "x": 5043,
+      "z": -2685,
+      "y": 90
+    },
+    {
+      "x": 5483,
+      "z": -1633,
+      "y": 88
+    },
+    {
+      "x": 6826,
+      "z": -589,
+      "y": 87.2
+    },
+    {
+      "x": 7678,
+      "z": 118,
+      "y": 85.1
+    },
+    {
+      "x": 7678,
+      "z": 1385,
+      "y": 84
+    },
+    {
+      "x": 7710,
+      "z": 780,
+      "y": 85
+    },
+    {
+      "x": 7939,
+      "z": 1920,
+      "y": 84
+    },
+    {
+      "x": 8594,
+      "z": 2754,
+      "y": 88.9
+    },
+    {
+      "x": 10647,
+      "z": 3209,
+      "y": 83
+    },
+    {
+      "x": 11520,
+      "z": 3883,
+      "y": 83
+    },
+    {
+      "x": 11739,
+      "z": 4052,
+      "y": 81.8
+    },
+    {
+      "x": 12212,
+      "z": 4647,
+      "y": 80
+    }
+  ],
+  "reservoir": {
+    "area": 2432472,
+    "level": 140.3,
+    "shore": [
+      139,
+      150.1
+    ],
+    "at": [
+      -10713,
+      10392
+    ]
+  },
+  "roads": {
+    "segments": 4444,
+    "bridges": 456,
+    "tunnels": 47,
+    "nearJoins": 3311,
+    "seamGaps": 65,
+    "seamSnap": "same-id non-tunnel ends 0.15-8 m join at their midpoint when the page draws the road"
+  },
+  "acceptance": {
+    "page": "http://127.0.0.1:16823/?v=13",
+    "orbit": "pointer drag, right-drag and wheel moved the camera; 看费城 returned to 费城街道",
+    "slope": "aimed at gba-3dpbz [-702.2, -2509.3]; walls around 寨两寺村 meet the ground",
+    "bridge": "w244679300 deck stays above the river and meets the approaches at the road lift",
+    "benghe": "channel east of the 12 km box stays in the banks, water level steps downstream",
+    "reservoir": "in-town water at [-2346, -2836.9] is one flat level inside the shore"
+  }
+}

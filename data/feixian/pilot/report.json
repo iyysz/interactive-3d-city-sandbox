@@ -1,0 +1,164 @@
+{
+  "stage": "pilot",
+  "osm": {
+    "file": "PBF/shandong-260625.osm.pbf",
+    "bytes": 70301180,
+    "snapshot": "2026-06-25T20:21:15Z",
+    "reader": "osm-pbf-parser@2.3.0"
+  },
+  "dem": {
+    "file": "cache/copernicus-glo30-N35-E117.tif",
+    "bytes": 45144586,
+    "sha256": "8c2fca5752e3fef102127c1c42d55b2e2122a372b3dd004493d8769ef714fa9c",
+    "source": "Copernicus DEM GLO-30 N35 E117",
+    "reader": "geotiff@3.0.5",
+    "raster": [
+      3600,
+      3600
+    ],
+    "window": [
+      3238,
+      2373,
+      3585,
+      2882
+    ]
+  },
+  "sampleBbox": {
+    "west": 117.9,
+    "south": 35.2,
+    "east": 117.995,
+    "north": 35.34
+  },
+  "osmScan": {
+    "nodes": 8352599,
+    "keptNodes": 13486,
+    "ways": 1137469,
+    "relations": 30080
+  },
+  "notUsed": [
+    "费县县界",
+    "CNBH"
+  ],
+  "selected": {
+    "buildings": 37,
+    "water": 25,
+    "lanes": 47,
+    "crossing": 7,
+    "range": 171,
+    "holes": 0,
+    "min": 102,
+    "max": 273
+  },
+  "constraints": {
+    "buildings": true,
+    "water": true,
+    "crossingRoad": true,
+    "elevationRange": 171,
+    "seamMeters": 0,
+    "satisfied": true
+  },
+  "heightSource": {
+    "OSM height": 2,
+    "typology estimate": 50
+  },
+  "dropped": {
+    "incomplete relation": 1
+  },
+  "roadKinds": {
+    "river": 62,
+    "primary_link": 22,
+    "secondary": 70,
+    "primary": 87,
+    "tertiary": 128,
+    "residential": 343,
+    "trunk": 12,
+    "unclassified": 69,
+    "secondary_link": 8,
+    "tertiary_link": 1,
+    "motorway_link": 8,
+    "motorway": 55
+  },
+  "tiles": [
+    {
+      "id": "-3_0",
+      "counts": {
+        "buildings": 25,
+        "roads": 14,
+        "lanes": 10,
+        "water": 8
+      },
+      "elevation": [
+        112,
+        212
+      ],
+      "bytes": {
+        "buildings": 1031,
+        "roads": 524,
+        "lanes": 378,
+        "water": 667,
+        "terrain": 2314
+      }
+    },
+    {
+      "id": "-3_1",
+      "counts": {
+        "buildings": 4,
+        "roads": 7,
+        "lanes": 12,
+        "water": 5
+      },
+      "elevation": [
+        107,
+        273
+      ],
+      "bytes": {
+        "buildings": 282,
+        "roads": 453,
+        "lanes": 466,
+        "water": 484,
+        "terrain": 2991
+      }
+    },
+    {
+      "id": "-2_0",
+      "counts": {
+        "buildings": 8,
+        "roads": 29,
+        "lanes": 8,
+        "water": 7
+      },
+      "elevation": [
+        102,
+        159
+      ],
+      "bytes": {
+        "buildings": 424,
+        "roads": 1236,
+        "lanes": 403,
+        "water": 484,
+        "terrain": 2524
+      }
+    },
+    {
+      "id": "-2_1",
+      "counts": {
+        "buildings": 0,
+        "roads": 7,
+        "lanes": 17,
+        "water": 5
+      },
+      "elevation": [
+        103,
+        245
+      ],
+      "bytes": {
+        "buildings": 22,
+        "roads": 442,
+        "lanes": 556,
+        "water": 735,
+        "terrain": 2751
+      }
+    }
+  ],
+  "payloadBytes": 24164
+}

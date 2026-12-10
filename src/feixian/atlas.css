@@ -1,0 +1,45 @@
+#fx-experience[hidden]{display:none!important}
+#fx-experience{position:absolute;inset:0;color:#17352c;font:14px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;background:#c9d5cc}
+#fx-stage,#fx-canvas,#fx-labels{position:absolute;inset:0;display:block;width:100%;height:100%}
+#fx-canvas{touch-action:none}
+#fx-labels{z-index:1;pointer-events:none;overflow:hidden}
+#fx-experience .landmark-label{pointer-events:auto;cursor:pointer}
+#fx-experience .place-label{position:absolute;left:0;top:0;z-index:2;white-space:nowrap;color:#222;font-weight:650;background:#fffffff2;border:1px solid #e4e4e4;border-radius:4px;padding:1px 6px;box-shadow:0 1px 2px #00000022}
+#fx-experience .fx-road-label{position:absolute;left:0;top:0;z-index:1;white-space:nowrap;pointer-events:none;font:600 13px/1 "Microsoft YaHei","PingFang SC",sans-serif;color:#242424;letter-spacing:.08em;text-shadow:0 0 2px #fff,0 0 2px #fff,0 1px 0 #fff,0 -1px 0 #fff,1px 0 0 #fff,-1px 0 0 #fff,1px 1px 0 #fff,-1px 1px 0 #fff,1px -1px 0 #fff,-1px -1px 0 #fff}
+#fx-experience .fx-road-label.rank-high{font-size:14px}
+#fx-experience .fx-road-label.rank-low{font-size:12px;font-weight:600;color:#333}
+#fx-experience .place-label:not(.poi-place)::before{content:"";display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;vertical-align:1px;background:var(--poi,#2F7FE0)}
+#fx-experience .poi-scenic{--poi:#2F7FE0;color:#1657b0;border-color:#2F7FE0}
+#fx-experience .poi-edu{--poi:#E2A100;color:#8A5A00;border-color:#E2A100}
+#fx-experience .poi-medical{--poi:#1E9E57;color:#0E7A40;border-color:#1E9E57}
+#fx-experience .poi-shop{--poi:#E23B3B;color:#C41818;border-color:#E23B3B}
+#fx-experience .poi-transit{--poi:#0E8FBF;color:#0A6E94;border-color:#0E8FBF}
+#fx-experience .poi-auto{--poi:#F08C1A;color:#C56A08;border-color:#F08C1A}
+#fx-experience .poi-gov{--poi:#8A8F98;color:#4E5560;border-color:#8A8F98}
+#fx-experience .place-label.rank-4,#fx-experience .place-label.rank-3{font-size:16px}
+#fx-experience .place-label.rank-2{font-size:13px}
+#fx-experience .place-label.rank-1,#fx-experience .place-label.rank-0{font-size:11px;font-weight:600}
+#fx-experience button.place-label{background:#fff;color:#1657b0;padding:1px 6px;font-weight:650}
+.fx-header{position:absolute;top:14px;left:14px;z-index:2;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;width:min(440px,calc(100% - 116px));padding:12px 14px;background:#f4f7f1eb;border:1px solid #c5d2c8;border-radius:10px;box-shadow:0 8px 28px #17352c22}
+#fx-experience .fx-compass{position:absolute;top:14px;right:14px;z-index:4;box-sizing:border-box;width:72px;height:72px;padding:0;border:1px solid #c5d2c8;border-radius:50%;display:grid;place-items:center;background:#f4f7f1eb;color:#17352c;box-shadow:0 8px 28px #17352c22;cursor:pointer}
+#fx-experience .fx-compass.is-turned{box-shadow:0 0 0 2px #1d6a56,0 8px 22px #17352c28}
+#fx-experience .fx-compass:focus-visible{outline:2px solid #1d6a56;outline-offset:3px}
+#fx-experience .fx-compass-rose{width:64px;height:64px;display:block;transform-origin:50% 50%;pointer-events:none}
+#fx-experience .fx-compass-rose svg{display:block;width:100%;height:100%}
+.fx-brand{display:flex;align-items:center;gap:10px;padding:0;text-align:left;color:inherit}
+.fx-brand strong{display:block;font-size:18px}
+.fx-brand small{display:block;color:#4d665c;font-size:12px}
+.fx-seal,.fx-symbol{display:grid;place-items:center;background:#1d6a56;color:white}
+.fx-seal{width:32px;height:36px;border-radius:6px;font:20px SimSun,serif}
+.fx-symbol{border-color:#1d6a56}
+.fx-actions{display:flex;gap:8px;flex-wrap:wrap}
+#fx-experience button{border:0;border-radius:7px;background:#1d6a56;color:white;padding:6px 10px;cursor:pointer}
+#fx-retry{background:#8a5a2a}
+#fx-status,#fx-metrics,.fx-credit{flex:1 0 100%;margin:0}
+#fx-status{color:#17352c}
+#fx-metrics,.fx-credit{color:#5d7368;font-size:12px}
+.fx-credit a{color:#1d6a56}
+@media(max-width:680px){
+  .fx-header{top:8px;left:8px;width:calc(100% - 100px);padding:10px}
+  #fx-experience .fx-compass{top:8px;right:8px}
+}

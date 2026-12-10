@@ -27,8 +27,9 @@ export function forestRegistry(T,asset,stands,heightAt,reliefAt) {
     dummy.scale.set(width,h,width*(.86+rand()*.28));dummy.updateMatrix();
     tint.setRGB(.80+rand()*.21,.84+rand()*.16,.72+rand()*.27);
     const surface=(u,v)=>heightAt(u,-v)+reliefAt(u,v);
-    const east=local?0:(surface(x+12,n)-surface(x-12,n))/24;
-    const south=local?0:(surface(x,n-12)-surface(x,n+12))/24;
+    const tilt=v=>Math.max(-.72,Math.min(.72,v));
+    const east=local?0:tilt((surface(x+12,n)-surface(x-12,n))/24);
+    const south=local?0:tilt((surface(x,n-12)-surface(x,n+12))/24);
     plantings.push({x,n,y,east,south,cohort:species*2+variant,matrix:dummy.matrix.clone(),tint:tint.clone(),local});
   }
   for(const v of asset.trees)append(v[0]/5,v[1]/5,v[5]/10,v[2]/10,v[3]/10,1,0,true);

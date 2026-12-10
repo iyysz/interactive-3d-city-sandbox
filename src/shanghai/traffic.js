@@ -36,11 +36,12 @@ function vessel(type){
     fragmentShader:'varying float a;void main(){gl_FragColor=vec4(.69,.76,.72,a);}'}));boat.add(wake);return boat;
 }
 
-export function riverTraffic(g){
+export function riverTraffic(g,options={}){
   const group=new T.Group(),craft=[];
-  const polygons=g.water.filter(w=>/黄浦|Huangpu/i.test(w.name||''));
+  const pattern=options.pattern||/黄浦|Huangpu/i;
+  const polygons=g.water.filter(w=>pattern.test(w.name||''));
   const wet=(p)=>polygons.some(w=>contains(w.rings[0],p.x,p.y)&&!w.rings.slice(1).some(r=>contains(r,p.x,p.y)));
-  const lines=(g.routes||[]).filter(r=>/黄浦|Huangpu/i.test(r.name||'')&&r.kind!=='ferry');
+  const lines=(g.routes||[]).filter(r=>pattern.test(r.name||'')&&r.kind!=='ferry');
   const northSouth=lines.map(r=>r.points).sort((a,b)=>b.length-a.length)[0];
   function track(raw,margin,maxRadius){
     const path=[];
@@ -59,16 +60,20 @@ export function riverTraffic(g){
       const shift=pt.clone().addScaledVector(new T.Vector2(-dir.y,dir.x),offset);return wet(shift)?shift:pt;
     }};
   }
-  const main=northSouth?track(northSouth,36,3400):null;
+  const reach=options.reach??3400;
+  const main=northSouth?track(northSouth,36,reach):null;
   const ferry=(g.routes||[]).filter(r=>r.kind==='ferry').map(r=>({r,d:Math.hypot(r.points[0],r.points[1])})).sort((a,b)=>a.d-b.d)[0];
-  const crossing=track(ferry?.d<1800?ferry.r.points:[-118,536.5,800.8,841.4],32,2000);
+  const fallback=options.fallback===false?null:[-118,536.5,800.8,841.4];
+  const crossingSource=ferry?.d<1800?ferry.r.points:fallback;
+  const crossing=crossingSource?track(crossingSource,32,Math.min(reach,2000)):null;
   for(const [i,lane] of [main,main,main,main,crossing].entries()){
     if(!lane)continue;const obj=vessel(i===4?1:i%2===0?0:2);group.add(obj);
     craft.push({obj,lane,phase:[.24,.48,.64,.86,.45][i],sign:i%2?-1:1,offset:i===4?0:i%2?32:-28,speed:i===4?4.4:i%2?3.8:6.1});
   }
+  const heightOf=options.height||(()=>0);
   function update(t){for(const b of craft){const f=t*b.sign*b.speed/b.lane.length+b.phase*2,s=1-Math.abs(1-T.MathUtils.euclideanModulo(f,2)),s2=1-Math.abs(1-T.MathUtils.euclideanModulo(f+.001*b.sign,2));
     const p=b.lane.at(s*b.lane.length,b.offset),q=b.lane.at(s2*b.lane.length,b.offset);
-    b.obj.position.set(p.x,.12+.075*Math.sin(t*.73+b.phase*21),p.y);b.obj.rotation.set(.006*Math.sin(t*.76+b.phase),Math.atan2(q.x-p.x,q.y-p.y),.011*Math.sin(t*.55+b.phase));
+    b.obj.position.set(p.x,heightOf(p.x,p.y)+.12+.075*Math.sin(t*.73+b.phase*21),p.y);b.obj.rotation.set(.006*Math.sin(t*.76+b.phase),Math.atan2(q.x-p.x,q.y-p.y),.011*Math.sin(t*.55+b.phase));
   }}
   update(0);return {group,update,count:craft.length};
 }

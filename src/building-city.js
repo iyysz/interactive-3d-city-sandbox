@@ -312,3 +312,98 @@ export function createBuildings(THREE,parent,heightAt,options={}){
   parent.userData.buildingStats={...source.stats,displayedFootprints:count,excluded:source.rows.length-count};
   return {update,setStyle,setTheme,setNightTime(t){nightClock.value=t;},stats:parent.userData.buildingStats};
 }
+
+function footprintKind(kind){
+  const k=String(kind||'');
+  if(/office|commercial|retail|hotel/.test(k))return 0;
+  if(/industrial|warehouse|factory/.test(k))return 3;
+  if(/school|university|hospital|civic|public/.test(k))return 4;
+  if(/house|detached|semidetached|terrace|bungalow|yes|hut|cabin/.test(k))return 7;
+  return 1;
+}
+function footprintSeed(id){
+  let a=2166136261;
+  for(const c of String(id))a=Math.imul(a^c.charCodeAt(0),16777619);
+  return a>>>0;
+}
+
+// Same wall, window and roof batch as the Nanshan district buildings.
+export function facadeMesh(THREE,records,heightAt,material,origin=[0,0]){
+  const batch=new Batch(THREE);
+  const swatch=new Map();
+  const col=hex=>{if(!swatch.has(hex))swatch.set(hex,new THREE.Color(hex));return swatch.get(hex);};
+  const ox=origin[0],oz=origin[1];
+  const local=p=>[p[0]-ox,p[1]-oz];
+  for(const building of records){
+    const rings=(building.rings||[]).map(ring=>ring.map(local)).filter(ring=>ring.length>=3);
+    if(!rings.length)continue;
+    const outer=rings[0].map(p=>new THREE.Vector2(p[0],p[1]));
+    const holes=rings.slice(1).map(ring=>ring.map(p=>new THREE.Vector2(p[0],p[1])));
+    let tris=[];
+    try{tris=THREE.ShapeUtils.triangulateShape(outer,holes);}catch{continue;}
+    const flat=[outer,...holes].flat();
+    let foundation=-Infinity;
+    for(const p of outer)foundation=Math.max(foundation,heightAt(p.x+ox,p.y+oz));
+    if(!Number.isFinite(foundation))continue;
+    const height=Math.max(4,Number(building.height)||8);
+    const top=foundation+height;
+    const seed=footprintSeed(building.id);
+    const kind=footprintKind(building.kind);
+    const wall=col(palette[kind][seed%palette[kind].length]);
+    const roof=col(roofing[kind][seed%3]);
+    batch.paint(kind,seed%997,3.2,height,nightContext(kind,seed,seed%9,rings[0][0][0],rings[0][0][1],'yes'));
+    const outline=new Set();
+    const edgeKey=(p,q)=>{
+      const a=Math.round(p[0]*10)+','+Math.round(p[1]*10),b=Math.round(q[0]*10)+','+Math.round(q[1]*10);
+      return a<b?a+'|'+b:b+'|'+a;
+    };
+    for(const ring of rings)for(let i=0;i<ring.length;i++)outline.add(edgeKey(ring[i],ring[(i+1)%ring.length]));
+    let gable=null;
+    const quad=rings[0];
+    if(quad.length===4 && (kind===7 || (kind===2 && height<12 && seed%5===0))){
+      const lengths=quad.map((a,i)=>Math.hypot(quad[(i+1)%4][0]-a[0],quad[(i+1)%4][1]-a[1]));
+      const tangents=quad.map((a,i)=>[(quad[(i+1)%4][0]-a[0])/lengths[i],(quad[(i+1)%4][1]-a[1])/lengths[i]]);
+      if(Math.abs(tangents[0][0]*tangents[1][0]+tangents[0][1]*tangents[1][1])<.12 && Math.abs(lengths[0]-lengths[2])<1.7 && Math.abs(lengths[1]-lengths[3])<1.7){
+        const s=lengths[0]<lengths[1]?0:1;
+        const v0=quad[s],v1=quad[(s+1)%4],v2=quad[(s+2)%4],v3=quad[(s+3)%4];
+        gable={v0,v1,v2,v3,m0:horizontal(v0,v1,.5),m1:horizontal(v2,v3,.5),drop:Math.min(height*.21,3.8,lengths[s]*.235)};
+      }
+    }
+    const eave=gable?top-gable.drop:top;
+    const foot=p=>Math.min(foundation,heightAt(p[0]+ox,p[1]+oz));
+    for(let k=0;k<rings.length;k++){
+      const ring=rings[k];
+      let run=0;
+      for(let j=0;j<ring.length;j++){
+        const a=ring[j],b=ring[(j+1)%ring.length];
+        const len=Math.hypot(b[0]-a[0],b[1]-a[1]);
+        if(len<.04)continue;
+        const recessed=kind===1&&k===0&&height>12&&len>14&&len<95&&((j+seed)%3===0);
+        if(recessed){
+          const inset=Math.min(1.05,len*.033);
+          const u=horizontal(a,b,.18),v=horizontal(a,b,.82);
+          const ix=(b[1]-a[1])/len*inset,iz=-(b[0]-a[0])/len*inset;
+          const ur=[u[0]+ix,u[1]+iz],vr=[v[0]+ix,v[1]+iz];
+          for(const [l,h] of [[a,u],[u,ur],[ur,vr],[vr,v],[v,b]])
+            batch.wall(l,h,foot(l),foot(h),eave,eave,wall,Math.hypot(l[0]-h[0],l[1]-h[1]),0,0,foundation);
+        }else batch.wall(a,b,foot(a),foot(b),eave,eave,wall,len<7?0:len,len<7?run:0,0,foundation);
+        run+=len;
+      }
+    }
+    const up=(q,h)=>[q[0],h,q[1]];
+    if(gable){
+      const {v0,v1,v2,v3,m0,m1}=gable;
+      batch.litRoof([up(v0,eave),up(m0,top),up(m1,top),up(v3,eave)],[true,true,true,true],roof);
+      batch.litRoof([up(m0,top),up(v1,eave),up(v2,eave),up(m1,top)],[true,true,true,true],roof);
+      for(const [a,b,m] of [[v0,v1,m0],[v2,v3,m1]])batch.surface([up(a,eave),up(b,eave),up(m,top)],[[0,0],[1,0],[.5,1]],[0,1,2],wall,0,2);
+    }else for(const tri of tris){
+      const verts=tri.map(i=>{const p=flat[i];return [p.x,top,p.y];});
+      if(verts.length!==3)continue;
+      const pts=tri.map(i=>[flat[i].x,flat[i].y]);
+      batch.litRoof(verts,[0,1,2].map(i=>outline.has(edgeKey(pts[i],pts[(i+1)%3]))),roof);
+    }
+  }
+  const mesh=batch.mesh(material);
+  if(mesh)mesh.position.set(ox,0,oz);
+  return mesh;
+}

@@ -101,14 +101,22 @@ async function build() {
   const zipped=zlib.gzipSync(Buffer.from(JSON.stringify(city)),{level:9}).toString('base64');
   const license = fs.readFileSync(path.join(modules,'three/LICENSE'),'utf8');
   const shanghaiData=require('../src/shanghai/pack.cjs')(embed,safeJson);
+  const feixianDir=path.join(project,'data','feixian');
+  const feixianIndex=JSON.parse(fs.readFileSync(path.join(feixianDir,'index.json'),'utf8'));
+  let feixianData='<script type="application/json" id="fx-index">'+JSON.stringify(feixianIndex).replace(/</g,'\\u003c')+'</script>\n';
+  const embedFeixian=(id)=>{
+    feixianData+='<script type="application/octet-stream" id="'+id+'">'+fs.readFileSync(path.join(feixianDir,'payloads',id+'.gz')).toString('base64')+'</script>\n';
+  };
+  if(feixianIndex.terrain?.overview)embedFeixian(feixianIndex.terrain.overview.layer.id);
+  for(const tile of feixianIndex.tiles)for(const layer of Object.values(tile.layers))embedFeixian(layer.id);
   const block = '<script type="application/octet-stream" id="city-data">'+zipped+'</script>\n'
     + media.join('\n')+'\n'
     + '<script type="text/plain" id="three-license">'+license+'</script>\n'
-    + '<script type="application/json" id="hz-manifest">'+safeJson(hzSites)+'</script>\n'+shanghaiData
+    + '<script type="application/json" id="hz-manifest">'+safeJson(hzSites)+'</script>\n'+shanghaiData+feixianData
     + '<script>'+atlasJs+'</script>\n<script>'+script+'</script>';
   const shell=fs.readFileSync(path.join(dir,'shell.html'),'utf8')
-    .replace('<!-- CITY_NAVIGATION -->',()=>fs.readFileSync(path.join(hz,'atlas.html'),'utf8')+fs.readFileSync(path.join(dir,'shanghai/atlas.html'),'utf8'))
-    .replace('</head>',()=>'<style>'+fs.readFileSync(path.join(hz,'atlas.css'),'utf8')+fs.readFileSync(path.join(dir,'shanghai/atlas.css'),'utf8')+'</style></head>');
+    .replace('<!-- CITY_NAVIGATION -->',()=>fs.readFileSync(path.join(hz,'atlas.html'),'utf8')+fs.readFileSync(path.join(dir,'shanghai/atlas.html'),'utf8')+fs.readFileSync(path.join(dir,'feixian/atlas.html'),'utf8'))
+    .replace('</head>',()=>'<style>'+fs.readFileSync(path.join(hz,'atlas.css'),'utf8')+fs.readFileSync(path.join(dir,'shanghai/atlas.css'),'utf8')+fs.readFileSync(path.join(dir,'feixian/atlas.css'),'utf8')+'</style></head>');
   if(!shell.includes('<!-- APP_SCRIPT -->'))throw new Error('Missing shell insertion point');
   const outputDir=path.join(project,'dist');
   fs.mkdirSync(outputDir,{recursive:true});

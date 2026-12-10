@@ -4,7 +4,9 @@
   "private": true,
   "license": "AGPL-3.0-only",
   "scripts": {
-    "build": "node scripts/build.cjs"
+    "build": "node scripts/build.cjs",
+    "feixian:pilot": "node scripts/build-feixian-pilot.cjs",
+    "feixian": "node scripts/build-feixian.cjs --stage all"
   },
   "engines": {
     "node": ">=20"
@@ -13,6 +15,9 @@
     "three": "0.174.0"
   },
   "devDependencies": {
-    "esbuild": "0.25.12"
+    "esbuild": "0.25.12",
+    "geotiff": "3.0.5",
+    "osm-pbf-parser": "2.3.0",
+    "polygon-clipping": "0.15.7"
   }
 }

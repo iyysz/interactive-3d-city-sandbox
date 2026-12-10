@@ -1,0 +1,348 @@
+{
+  "format": 1,
+  "origin": [
+    117.98,
+    35.27
+  ],
+  "scale": [
+    90800,
+    111320
+  ],
+  "tileSize": 1920,
+  "terrain": {
+    "step": 30,
+    "samples": 65,
+    "nodata": -32768,
+    "vertical": "EGM2008",
+    "fallback": 128
+  },
+  "county": null,
+  "bbox": {
+    "west": 117.9,
+    "south": 35.2,
+    "east": 117.995,
+    "north": 35.34
+  },
+  "places": [
+    {
+      "id": "road-w806819627",
+      "name": "费县南外环",
+      "kind": "primary",
+      "rank": 2,
+      "x": -5227.8,
+      "z": 2175.2
+    },
+    {
+      "id": "road-w1320107622",
+      "name": "费县南外环路",
+      "kind": "primary",
+      "rank": 2,
+      "x": -3303.8,
+      "z": 3074.3
+    },
+    {
+      "id": "road-w468732211",
+      "name": "南外环路",
+      "kind": "primary",
+      "rank": 2,
+      "x": -3186.6,
+      "z": 986.9
+    },
+    {
+      "id": "w154899014",
+      "name": "温凉河",
+      "kind": "river",
+      "rank": 2,
+      "x": -3883.2,
+      "z": 3527.2
+    },
+    {
+      "id": "road-w202362331",
+      "name": "文昌路",
+      "kind": "tertiary",
+      "rank": 2,
+      "x": -2112.9,
+      "z": 198
+    },
+    {
+      "id": "road-w349173341",
+      "name": "文明路",
+      "kind": "tertiary",
+      "rank": 2,
+      "x": -3271.1,
+      "z": 70.8
+    },
+    {
+      "id": "road-w1194927270",
+      "name": "幸福路",
+      "kind": "secondary",
+      "rank": 2,
+      "x": -2649.7,
+      "z": 598.8
+    },
+    {
+      "id": "road-w280730396",
+      "name": "沂蒙路",
+      "kind": "primary",
+      "rank": 2,
+      "x": -2829.6,
+      "z": 1017.6
+    },
+    {
+      "id": "road-w202362321",
+      "name": "钟山路",
+      "kind": "secondary",
+      "rank": 2,
+      "x": -1943.1,
+      "z": 1051.9
+    }
+  ],
+  "overview": {
+    "bounds": [
+      -5760,
+      0,
+      -1920,
+      3840
+    ],
+    "step": 120,
+    "cols": 33,
+    "rows": 33,
+    "center": [
+      -3840,
+      1920
+    ],
+    "terrain": {
+      "id": "fx-overview-terrain",
+      "bytes": 1058,
+      "sha256": "11611aeb8cbd24e5a76439948c713b5cacf1dac30aec9cb256cf5314e4c2294c"
+    },
+    "roads": {
+      "id": "fx-overview-roads",
+      "bytes": 2048,
+      "sha256": "7301f3dae0158ff623488e9f77f1891cc9be2d890118a3644176f8e8fd0ffee9"
+    },
+    "water": {
+      "id": "fx-overview-water",
+      "bytes": 1891,
+      "sha256": "bd01599b1ca1892602636c034e3a89661c09c61ae18667557bec17635f42ed31"
+    }
+  },
+  "tiles": [
+    {
+      "id": "-3_0",
+      "tx": -3,
+      "tz": 0,
+      "bounds": [
+        -5760,
+        0,
+        -3840,
+        1920
+      ],
+      "contentBounds": [
+        -5760,
+        0,
+        -3840,
+        1920
+      ],
+      "elevation": [
+        112,
+        212
+      ],
+      "counts": {
+        "buildings": 25,
+        "roads": 14,
+        "lanes": 10,
+        "water": 8
+      },
+      "layers": {
+        "buildings": {
+          "id": "fx--3_0-buildings",
+          "bytes": 1031,
+          "sha256": "ebeb9002292a2b691be40d06ecd3ada7070d8cabca15bfd243b6829e38cac4a2"
+        },
+        "roads": {
+          "id": "fx--3_0-roads",
+          "bytes": 524,
+          "sha256": "8d16bd08080d4c2100c842e94274e03ab06a9085280240e76cc6452046946242"
+        },
+        "lanes": {
+          "id": "fx--3_0-lanes",
+          "bytes": 378,
+          "sha256": "15e70c7b9d1a320208214063cfcb4aefffba5a07c8d7e614b72888b2dacd71c6"
+        },
+        "water": {
+          "id": "fx--3_0-water",
+          "bytes": 667,
+          "sha256": "de1c5bc0fcb0a94e84e5e618c797a18aacc3c4fed2a853c961c8775f3ebbade0"
+        },
+        "terrain": {
+          "id": "fx--3_0-terrain",
+          "bytes": 2314,
+          "sha256": "d779f18a99e423dde5678ae6e41d84bd0121231aeddf7e1497c03c86a0ebb9bf"
+        }
+      }
+    },
+    {
+      "id": "-3_1",
+      "tx": -3,
+      "tz": 1,
+      "bounds": [
+        -5760,
+        1920,
+        -3840,
+        3840
+      ],
+      "contentBounds": [
+        -5760,
+        1920,
+        -3840,
+        3840
+      ],
+      "elevation": [
+        107,
+        273
+      ],
+      "counts": {
+        "buildings": 4,
+        "roads": 7,
+        "lanes": 12,
+        "water": 5
+      },
+      "layers": {
+        "buildings": {
+          "id": "fx--3_1-buildings",
+          "bytes": 282,
+          "sha256": "94b5f5776554f118c1cb029bab9efbf63b3aaba78e3b8490238480486b4607eb"
+        },
+        "roads": {
+          "id": "fx--3_1-roads",
+          "bytes": 453,
+          "sha256": "d1bc597546b78a5d474708c541cf6fa42e030e683c476446cd2df83f729db648"
+        },
+        "lanes": {
+          "id": "fx--3_1-lanes",
+          "bytes": 466,
+          "sha256": "38b7f2de061827807906b6c6c1453b47e1b08cc460ad402e0a2619a410801074"
+        },
+        "water": {
+          "id": "fx--3_1-water",
+          "bytes": 484,
+          "sha256": "4528de1367a1c8604fcea1accc1f5aa21a1122b49129517058cd1aefeddc2592"
+        },
+        "terrain": {
+          "id": "fx--3_1-terrain",
+          "bytes": 2991,
+          "sha256": "de67d14237248f43ca331c61739d21cba8176140e8f4b6f7fe860226e7d2d499"
+        }
+      }
+    },
+    {
+      "id": "-2_0",
+      "tx": -2,
+      "tz": 0,
+      "bounds": [
+        -3840,
+        0,
+        -1920,
+        1920
+      ],
+      "contentBounds": [
+        -3840,
+        0,
+        -1920,
+        1920
+      ],
+      "elevation": [
+        102,
+        159
+      ],
+      "counts": {
+        "buildings": 8,
+        "roads": 29,
+        "lanes": 8,
+        "water": 7
+      },
+      "layers": {
+        "buildings": {
+          "id": "fx--2_0-buildings",
+          "bytes": 424,
+          "sha256": "8158ff9c405a9385930129d95484fd4ca80cea38b973b5d34457a36c81e91313"
+        },
+        "roads": {
+          "id": "fx--2_0-roads",
+          "bytes": 1236,
+          "sha256": "0769e9667d0ed839eb1a100558ef8e62cc0d38fcb80b156d682d23313571ad1f"
+        },
+        "lanes": {
+          "id": "fx--2_0-lanes",
+          "bytes": 403,
+          "sha256": "42189d33dbef752bf168cc2b50fdd69080d58f01dd92946559d025884f95f88b"
+        },
+        "water": {
+          "id": "fx--2_0-water",
+          "bytes": 484,
+          "sha256": "b2906503de16e9e032b2d5b6fb43efb19501727d49468b29bbc76f1f358a54b9"
+        },
+        "terrain": {
+          "id": "fx--2_0-terrain",
+          "bytes": 2524,
+          "sha256": "221d7b1767c949c849084f2e1c8cf3af57ade4460192a811a62347e1ba6cfba1"
+        }
+      }
+    },
+    {
+      "id": "-2_1",
+      "tx": -2,
+      "tz": 1,
+      "bounds": [
+        -3840,
+        1920,
+        -1920,
+        3840
+      ],
+      "contentBounds": [
+        -3840,
+        1920,
+        -1920,
+        3840
+      ],
+      "elevation": [
+        103,
+        245
+      ],
+      "counts": {
+        "buildings": 0,
+        "roads": 7,
+        "lanes": 17,
+        "water": 5
+      },
+      "layers": {
+        "buildings": {
+          "id": "fx--2_1-buildings",
+          "bytes": 22,
+          "sha256": "61663fde99b3394d71653f41c19fe91269442622a4a6695f8352a70fbf5ca4c1"
+        },
+        "roads": {
+          "id": "fx--2_1-roads",
+          "bytes": 442,
+          "sha256": "4a65c13f004d13987a050371c2e544d753772a8d5897076b441014d715982e9c"
+        },
+        "lanes": {
+          "id": "fx--2_1-lanes",
+          "bytes": 556,
+          "sha256": "1e4fc808cb9c9415add13dfc5749047c34c562655935912b099115e5083534ca"
+        },
+        "water": {
+          "id": "fx--2_1-water",
+          "bytes": 735,
+          "sha256": "3c688e2ad31234dc43e309a845739400f4068e3b2ee961cac333eb53f5105bd2"
+        },
+        "terrain": {
+          "id": "fx--2_1-terrain",
+          "bytes": 2751,
+          "sha256": "b0c02c60a62ef9f4c26384e9f2b6ff529be367708134beb95406d6db0e3c97c4"
+        }
+      }
+    }
+  ]
+}
